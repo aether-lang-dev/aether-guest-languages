@@ -15,6 +15,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Every macOS job has a timeout-minutes: a green one takes under 3 minutes
+# (Racket, which installs a cask, about 9). The limit counts run time only; a job
+# that never gets a macOS runner sits queued with no steps, and no timeout ends that.
 jobs:
   linux:
     name: Linux (in-process and contained child, Lua 5.4, ae AE_PIN)
@@ -33,6 +36,7 @@ jobs:
   macos:
     name: macOS (in-process, Lua 5.5 and 5.4)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "Lua 5.5, 5.4"
       GHL_CI_RUNTIME_MATCH: "-"
@@ -67,6 +71,7 @@ jobs:
   macos-python:
     name: macOS (in-process, Python 3.13)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "Python 3.13"
     steps:
@@ -99,6 +104,7 @@ jobs:
   macos-duktape:
     name: macOS (in-process, Duktape 2.7)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "Duktape 2.7"
       GHL_CI_RUNTIME_MATCH: "207"
@@ -129,6 +135,7 @@ jobs:
   macos-quickjs:
     name: macOS (in-process, quickjs-ng 0.18)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "quickjs-ng 0.18"
     steps:
@@ -160,6 +167,7 @@ jobs:
   macos-rexx:
     name: macOS (in-process, RexxAE)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "RexxAE at REXXAE_REF"
       GHL_CI_RUNTIME_MATCH: "RexxAE"
@@ -190,6 +198,7 @@ jobs:
   macos-tcl:
     name: macOS (in-process, Homebrew's tcl-tk)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "Tcl 8.6 (Homebrew tcl-tk@8)"
     steps:
@@ -214,6 +223,7 @@ jobs:
   macos-tcl9:
     name: macOS (in-process, Homebrew's tcl-tk 9)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "Tcl 9.1 (Homebrew tcl-tk)"
       TCL_VERSION: "9.1"
@@ -246,6 +256,7 @@ jobs:
   macos-perl:
     name: macOS (in-process, Perl 5.34, the system's)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "Perl 5.34 (the system's)"
     steps:
@@ -275,6 +286,7 @@ jobs:
   macos-ruby:
     name: macOS (in-process, Homebrew's Ruby)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "Ruby 4.0 (Homebrew)"
     steps:
@@ -308,6 +320,7 @@ jobs:
   macos-tinygo:
     name: macOS (in-process, Go)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "Go (the runner's)"
       GHL_CI_RUNTIME_MATCH: "-"
@@ -345,6 +358,7 @@ jobs:
   macos-go:
     name: macOS (in-process, Go from the runner or Homebrew)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "Go (the runner's)"
       GHL_CI_RUNTIME_MATCH: "-"
@@ -382,6 +396,7 @@ jobs:
   macos-java:
     name: macOS (in-process, JDK 21 from the runner or Homebrew)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "JDK 21 (the runner's)"
     steps:
@@ -449,6 +464,7 @@ jobs:
   macos-factor:
     name: macOS (compile check; no Factor to run)
     runs-on: macos-15
+    timeout-minutes: 20
     env:
       GHL_CI_RUNTIME: "none (compile check only)"
       GHL_CI_RUNTIME_MATCH: "-"
@@ -499,6 +515,7 @@ jobs:
   macos-racket:
     name: macOS (in-process, Racket from the Homebrew cask, with rhombus)
     runs-on: macos-15
+    timeout-minutes: 30
     env:
       GHL_CI_RUNTIME: "Racket 9.3 (cask), with Rhombus"
     steps:
