@@ -460,10 +460,9 @@ claim with the spec that backs it.
   NUL in a key and a value, both ways, and script text carries one") and the
   shared boundary and invoke cases (`str-nul`, `map-nul`).
 - **The macOS column is Homebrew's Tcl 8.6 and 9.1 (CI).** The system's Tcl 8.5 (what
-  `/usr/lib/libtcl.dylib` is) gives one different cell: a callback that returns
-  nil reads back as the empty string, not as nil (`null`, host to guest), because
-  8.5 keeps the empty string's object type differently. A run on 8.5 fails the
-  grid check for that cell; every other cell is the same on 8.5, 8.6 and 9.
+  `/usr/lib/libtcl.dylib` is) keeps an internal type on an empty value where 8.6
+  does not; the bridge reads any empty value as `TCL_TNIL`, so the grid and the
+  specs pass on 8.5 too.
 - **Duplex.** host calls the guest; the guest calls back mid-eval; a nested `eval` runs at global level and leaves the callback's arguments intact (tested).
 - **Callbacks.** host commands by name, namespaced ok.
 - **Errors and state.** a failing script is -1 with the error as the result; `raise_error`; a command limit and a time limit; one interpreter per VM handle, used by one thread (another thread is refused, not crashed).

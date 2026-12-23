@@ -413,8 +413,8 @@ as `ci/versions.env` says. One line installs both into `~/.local` (no sudo;
 `PREFIX=` to change it):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/aether-lang-dev/aeb/v0.340/get.sh \
-  | AE_PIN=0.985.0 AEB_REF=v0.353 sh
+curl -fsSL https://raw.githubusercontent.com/aether-lang-dev/aeb/v0.356/get.sh \
+  | AE_PIN=0.1020.0 AEB_REF=v0.356 sh
 ```
 
 That installs everything the bridges, the in-process tests and the contained

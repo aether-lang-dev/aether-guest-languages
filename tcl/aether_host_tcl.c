@@ -834,22 +834,20 @@ static int ae_tcl_on_owner(const AeTclVm* vm) {
 static int ae_tcl_type_of(Tcl_Obj* o) {
     if (!o) return AE_TCL_TNIL;
     const Tcl_ObjType* t = o->typePtr;
-    if (!t || !t->name) {
-        /* A pure string. Empty is Tcl's "no value", what a command that
-         * returns nothing leaves. Tcl's strings never hold a raw zero byte
-         * (a NUL is stored as C0 80), so a leading one means empty. */
-        const char* str = tcl_obj_string(o);
-        return str && str[0] ? AE_TCL_TSTR : AE_TCL_TNIL;
-    }
-    const char* n = t->name;
+    const char* n = t && t->name ? t->name : "";
     if (strcmp(n, "int") == 0 || strcmp(n, "wideInt") == 0) return AE_TCL_TINT;
     if (strcmp(n, "double") == 0) return AE_TCL_TFLOAT;
     if (strcmp(n, "boolean") == 0 || strcmp(n, "booleanString") == 0) return AE_TCL_TBOOL;
     if (strcmp(n, "list") == 0 || strcmp(n, "dict") == 0) return AE_TCL_TTABLE;
     if (strcmp(n, "bignum") == 0) return AE_TCL_TOTHER;
-    /* Anything else (a command name, a bytearray, a parsed script) is
-     * read as its string. */
-    return AE_TCL_TSTR;
+    /* A pure string, or anything else (a command name, a bytearray, a parsed
+     * script), is read as its string. Empty is Tcl's "no value", what a
+     * command that returns nothing leaves: whichever internal type it carries,
+     * since 8.5 leaves one on an empty literal where 8.6 does not. Tcl's
+     * strings never hold a raw zero byte (a NUL is stored as C0 80), so a
+     * leading one means empty. */
+    const char* str = tcl_obj_string(o);
+    return str && str[0] ? AE_TCL_TSTR : AE_TCL_TNIL;
 }
 
 /* A value as int64. An integer that fits reads as itself; a double, or an
