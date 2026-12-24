@@ -128,8 +128,15 @@ modes_of() { awk -v c="$1" 'NR > 1 && $1 == c { print $2 }' "$CATALOGUE"; }
 # ---- the language's hosts ---------------------------------------------------
 
 HOST_SRC="$ROOT/$LANG_NAME/containment"
-stale() {   # stale <binary>: older than any source it is built from
+# Rewritten only when the ae on PATH changes, so a host another release built
+# is stale: a warm build/ otherwise kept one release's hosts across a pin bump,
+# and a kept Rexx host aborted on a librexxae the new release had built.
+AE_STAMP="$BUILD/ae-version"
+ae_now="$(ae version 2>/dev/null | awk 'NR == 1 { print $2 }')"
+[ "$(cat "$AE_STAMP" 2>/dev/null)" = "$ae_now" ] || echo "$ae_now" > "$AE_STAMP"
+stale() {   # stale <binary>: older than any source it is built from, or than a change of ae
     [ -x "$1" ] || return 0
+    [ "$AE_STAMP" -nt "$1" ] && return 0
     for f in "$ROOT"/tests/lib/*/*.ae "$HOST_SRC"/*.ae "$HOST_SRC"/*.c "$HOST_SRC"/policy/*.ae "$ROOT/$LANG_NAME"/*.ae \
              "$ROOT/$LANG_NAME"/*.c "$ROOT/$LANG_NAME"/*.h "$ROOT/$LANG_NAME"/worker/*; do
         [ -e "$f" ] && [ "$f" -nt "$1" ] && return 0
